@@ -59,7 +59,7 @@ class AuthController
             return ApiResponse::error($response, $request, 'auth.invalid_form', 400);
         } catch (\Exception $e) {
             $message = $e->getMessage();
-            if (in_array($message, ['auth.email_exists'])) {
+            if (in_array($message, ['auth.email_exists', 'user.default_role_not_found.error'])) {
                 return ApiResponse::error($response, $request, $message, 400);
             }
 

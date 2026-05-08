@@ -36,4 +36,17 @@ class UserRepository
 
         return $user;
     }
+
+    public function getDefaultRole(): Role
+    {
+        AppLogger::trace('UserRepository@getDefaultRole', ['name' => 'User']);
+        $defaultRole = Role::where('name', 'User')->first();
+
+        if (!$defaultRole) {
+            AppLogger::error('Role User not found');
+            throw new \Exception('user.default_role_not_found.error');
+        }
+
+        return $defaultRole;
+    }
 }

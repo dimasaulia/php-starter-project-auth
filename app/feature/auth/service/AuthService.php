@@ -27,12 +27,15 @@ class AuthService
             throw new Exception("auth.email_exists");
         }
 
+        $defaultRole = $this->userRepository->getDefaultRole();
+
         $hashedPassword = password_hash($dto->password, PASSWORD_BCRYPT);
 
         $user = $this->userRepository->create([
             'email' => $dto->email,
             'password' => $hashedPassword,
-            'name' => $dto->name
+            'name' => $dto->name,
+            'role_id' => $defaultRole->id,
         ]);
 
         return [

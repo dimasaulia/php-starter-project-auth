@@ -3,10 +3,12 @@
 return [
     'id' => [
         'user.profile.success' => 'Profil berhasil dimuat',
-        'user.profile.error' => 'Gagal memuat profil'
+        'user.profile.error' => 'Gagal memuat profil',
+        'user.default.role.not.found.error' => 'Gagal membuat user, kesalahan sistem',
     ],
     'en' => [
         'user.profile.success' => 'Profile loaded successfully',
-        'user.profile.error' => 'Failed to load profile'
+        'user.profile.error' => 'Failed to load profile',
+        'user.default.role.not.found.error' => 'Failed to create user, system error',
     ]
 ];
