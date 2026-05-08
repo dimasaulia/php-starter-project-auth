@@ -49,6 +49,18 @@ class AuthService
     {
         AppLogger::trace('AuthService@login', ['email' => $dto->email]);
 
+        // 1. Verify Captcha
+        $secret = $_ENV['JWT_SECRET'] ?? 'default_secret';
+        
+        if (time() > $dto->captcha_expires) {
+            throw new Exception("auth.captcha.expired");
+        }
+        
+        $expectedSignature = hash_hmac('sha256', strtoupper($dto->captcha_code) . '|' . $dto->captcha_expires, $secret);
+        if (!hash_equals($expectedSignature, $dto->captcha_signature)) {
+            throw new Exception("auth.captcha.invalid");
+        }
+
         $user = $this->userRepository->findByEmail($dto->email);
         if (!$user) {
             throw new Exception("auth.invalid_credentials");

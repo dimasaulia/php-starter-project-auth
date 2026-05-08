@@ -19,6 +19,23 @@ class AuthController
         $this->authService = new AuthService();
     }
 
+    public function captcha(Request $request, Response $response): Response
+    {
+        $builder = new \Gregwar\Captcha\CaptchaBuilder;
+        $builder->build();
+        $phrase = $builder->getPhrase();
+        
+        $secret = $_ENV['JWT_SECRET'] ?? 'default_secret';
+        $expires = time() + 300; // 5 mins
+        $signature = hash_hmac('sha256', strtoupper($phrase) . '|' . $expires, $secret);
+
+        return ApiResponse::success($response, $request, 'auth.captcha.generated', [
+            'image' => $builder->inline(),
+            'signature' => $signature,
+            'expires' => $expires
+        ]);
+    }
+
     public function login(Request $request, Response $response): Response
     {
         try {
@@ -36,6 +53,9 @@ class AuthController
             $message = $e->getMessage();
             if (in_array($message, ['auth.invalid_credentials'])) {
                 return ApiResponse::error($response, $request, $message, 401);
+            }
+            if (in_array($message, ['auth.captcha.invalid', 'auth.captcha.expired'])) {
+                return ApiResponse::error($response, $request, $message, 400);
             }
 
             // Complex error (e.g. DB connection) logged here, but generic response given

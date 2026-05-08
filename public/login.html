@@ -146,6 +146,21 @@
                                                         id="password" placeholder="••••••••" type="password" />
                                         </div>
                                 </div>
+                                <div class="space-y-unit">
+                                        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase flex justify-between items-center" for="captcha">
+                                                Security Code
+                                                <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-tertiary transition-colors" id="refresh-captcha" title="Refresh Captcha">refresh</span>
+                                        </label>
+                                        <div class="flex gap-2 items-center">
+                                                <img id="captcha-img" src="" alt="Captcha" class="h-12 border border-outline-variant bg-surface-container-lowest" />
+                                                <div class="relative group flex-grow">
+                                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                                <span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-tertiary text-[20px]" data-icon="verified_user">verified_user</span>
+                                                        </div>
+                                                        <input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-tertiary focus:ring-0 text-on-surface font-label-sm text-label-sm py-3 pl-10 transition-all outline-none h-12" id="captcha-input" placeholder="ENTER CODE" type="text" required />
+                                                </div>
+                                        </div>
+                                </div>
                                 <div class="pt-2">
                                         <button class="w-full bg-on-surface text-surface py-4 font-label-sm text-label-sm font-bold uppercase tracking-widest hover:bg-tertiary hover:text-on-tertiary transition-all duration-200 active:opacity-80 active:scale-[0.98]"
                                                 type="submit">
@@ -193,10 +208,34 @@
                                 window.location.replace('/users.html');
                         }
                 }
+                let currentCaptchaSignature = '';
+                let currentCaptchaExpires = 0;
+
+                async function loadCaptcha() {
+                        try {
+                                const res = await fetch('/auth/captcha');
+                                const data = await res.json();
+                                if (res.ok) {
+                                        document.getElementById('captcha-img').src = data.data.image;
+                                        currentCaptchaSignature = data.data.signature;
+                                        currentCaptchaExpires = data.data.expires;
+                                        document.getElementById('captcha-input').value = '';
+                                }
+                        } catch (e) {
+                                console.error('Failed to load captcha', e);
+                        }
+                }
+
+                document.getElementById('refresh-captcha').addEventListener('click', loadCaptcha);
+
+                // Load initial captcha
+                loadCaptcha();
+
                 document.getElementById('loginForm').addEventListener('submit', async function(e) {
                         e.preventDefault();
                         const email = document.getElementById('email').value;
                         const password = document.getElementById('password').value;
+                        const captcha_code = document.getElementById('captcha-input').value;
                         const errorDiv = document.getElementById('login-error');
                         const submitBtn = this.querySelector('button[type="submit"]');
                         
@@ -208,7 +247,13 @@
                                 const res = await fetch('/auth/login', {
                                         method: 'POST',
                                         headers: {'Content-Type': 'application/json'},
-                                        body: JSON.stringify({ email, password })
+                                        body: JSON.stringify({ 
+                                                email, 
+                                                password,
+                                                captcha_code,
+                                                captcha_signature: currentCaptchaSignature,
+                                                captcha_expires: currentCaptchaExpires
+                                        })
                                 });
                                 const data = await res.json();
                                 
@@ -229,12 +274,16 @@
                                         errorDiv.classList.remove('hidden');
                                         submitBtn.disabled = false;
                                         submitBtn.textContent = 'LOGIN';
+                                        
+                                        // Reload captcha on failed login
+                                        loadCaptcha();
                                 }
                         } catch (err) {
                                 errorDiv.textContent = 'Network error: ' + err.message;
                                 errorDiv.classList.remove('hidden');
                                 submitBtn.disabled = false;
                                 submitBtn.textContent = 'LOGIN';
+                                loadCaptcha();
                         }
                 });
         </script>

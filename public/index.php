@@ -31,6 +31,7 @@ $app->addErrorMiddleware(true, true, true);
 $app->group('/auth', function (\Slim\Routing\RouteCollectorProxy $group) {
     $group->post('/login', \App\Feature\Auth\Controller\AuthController::class . ':login');
     $group->post('/register', \App\Feature\Auth\Controller\AuthController::class . ':register');
+    $group->get('/captcha', \App\Feature\Auth\Controller\AuthController::class . ':captcha');
 });
 
 // Feature: User Routes
