@@ -9,7 +9,7 @@ class Translator
     private static function loadMessages(): void
     {
         if (self::$messages === null) {
-            self::$messages = require __DIR__ . '/../constant/lang/index.php';
+            self::$messages = require __DIR__ . '/../Constant/Lang/index.php';
         }
     }
 
