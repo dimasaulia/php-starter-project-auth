@@ -118,7 +118,7 @@
                 <button class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors px-2 py-1">
                     ID | <span class="text-on-surface">EN</span>
                 </button>
-                <button class="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-2 hover:opacity-80 active:scale-95 transition-all">LOGIN</button>
+                <button id="logout-btn" class="bg-error text-on-error font-label-sm text-label-sm px-6 py-2 hover:opacity-80 active:scale-95 transition-all">LOGOUT</button>
             </div>
         </div>
     </header>
@@ -128,7 +128,7 @@
             <header class="flex justify-between items-end mb-gutter">
                 <div>
                     <h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">User Management</h1>
-                    <p class="text-on-surface-variant max-w-2xl font-body-md text-body-md">Configure access control levels and manage administrative credentials for the TEGAS compute cluster.</p>
+                    <p class="text-on-surface-variant max-w-2xl font-body-md text-body-md">Configure access control levels and manage administrative credentials for the SPASI TECHNICAL TEST compute cluster.</p>
                 </div>
                 <button id="add-user-btn" class="bg-primary text-on-primary px-8 py-3 font-label-sm text-label-sm font-bold tracking-wider hover:bg-tertiary hover:text-on-tertiary transition-all">
                     ADD NEW USER
@@ -141,75 +141,23 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-outline-variant bg-surface-container-low">
-                                <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Username</th>
+                                <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Username / Email</th>
                                 <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Name</th>
                                 <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Role</th>
                                 <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Status</th>
                                 <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-outline-variant">
-                            <tr class="hover:bg-surface-container transition-colors group">
-                                <td class="p-4 font-label-sm text-label-sm text-on-surface">admin_root</td>
-                                <td class="p-4 font-body-md text-body-md text-on-surface">Erik Magnusson</td>
-                                <td class="p-4">
-                                    <span class="bg-on-tertiary-fixed-variant text-tertiary px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">ADMIN</span>
-                                </td>
-                                <td class="p-4">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-2 h-2 bg-tertiary"></div>
-                                        <span class="font-label-sm text-label-sm opacity-60">ACTIVE</span>
-                                    </div>
-                                </td>
-                                <td class="p-4 text-right">
-                                    <button class="text-on-surface-variant hover:text-tertiary transition-colors mr-3"><span class="material-symbols-outlined text-sm">edit</span></button>
-                                    <button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-surface-container transition-colors group">
-                                <td class="p-4 font-label-sm text-label-sm text-on-surface">dev_ops_01</td>
-                                <td class="p-4 font-body-md text-body-md text-on-surface">Sarah Chen</td>
-                                <td class="p-4">
-                                    <span class="border border-outline-variant text-on-surface-variant px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">USER</span>
-                                </td>
-                                <td class="p-4">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-2 h-2 bg-tertiary"></div>
-                                        <span class="font-label-sm text-label-sm opacity-60">ACTIVE</span>
-                                    </div>
-                                </td>
-                                <td class="p-4 text-right">
-                                    <button class="text-on-surface-variant hover:text-tertiary transition-colors mr-3"><span class="material-symbols-outlined text-sm">edit</span></button>
-                                    <button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-surface-container transition-colors group">
-                                <td class="p-4 font-label-sm text-label-sm text-on-surface">research_alpha</td>
-                                <td class="p-4 font-body-md text-body-md text-on-surface">Julian Thorne</td>
-                                <td class="p-4">
-                                    <span class="border border-outline-variant text-on-surface-variant px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">USER</span>
-                                </td>
-                                <td class="p-4">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-2 h-2 bg-error opacity-50"></div>
-                                        <span class="font-label-sm text-label-sm opacity-40">INACTIVE</span>
-                                    </div>
-                                </td>
-                                <td class="p-4 text-right">
-                                    <button class="text-on-surface-variant hover:text-tertiary transition-colors mr-3"><span class="material-symbols-outlined text-sm">edit</span></button>
-                                    <button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
-                                </td>
-                            </tr>
+                        <tbody id="user-table-body" class="divide-y divide-outline-variant">
+                            <!-- JS populated rows go here -->
                         </tbody>
                     </table>
                 </div>
                 <div class="p-4 border-t border-outline-variant flex justify-between items-center bg-surface-container-lowest">
-                    <span class="font-label-sm text-label-sm text-on-surface-variant">SHOWING 3 OF 128 USERS</span>
+                    <span id="user-count" class="font-label-sm text-label-sm text-on-surface-variant">SHOWING 0 USERS</span>
                     <div class="flex gap-1">
                         <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary transition-all"><span class="material-symbols-outlined">chevron_left</span></button>
                         <button class="w-8 h-8 flex items-center justify-center border border-tertiary bg-surface-container-high text-tertiary font-label-sm text-label-sm">1</button>
-                        <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary font-label-sm text-label-sm">2</button>
-                        <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary font-label-sm text-label-sm">3</button>
                         <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary transition-all"><span class="material-symbols-outlined">chevron_right</span></button>
                     </div>
                 </div>
@@ -228,70 +176,104 @@
         </main>
     </div>
 
-    <!-- Modal Pop-up Overlay (Hidden initially with smooth transition classes) -->
+    <!-- Modal Pop-up Overlay -->
     <div id="user-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-gutter opacity-0 pointer-events-none transition-opacity duration-300 ease-out">
-        <!-- Backdrop -->
         <div id="user-modal-backdrop" class="absolute inset-0 bg-background/80 backdrop-blur-sm cursor-pointer"></div>
         
-        <!-- Modal Content -->
         <div id="user-modal-content" class="relative bg-surface border border-outline-variant w-full max-w-xl shadow-2xl scale-95 transition-transform duration-300 ease-out">
             <div class="p-gutter border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
-                <h2 class="font-headline-lg text-headline-lg text-on-surface">Add New User</h2>
+                <h2 id="modal-title" class="font-headline-lg text-headline-lg text-on-surface">Add New User</h2>
                 <button id="close-modal-btn" class="text-on-surface-variant hover:text-on-surface transition-colors p-2">
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
-            <form class="p-gutter space-y-gutter">
+            <form id="user-form" class="p-gutter space-y-gutter">
                 <div class="grid grid-cols-2 gap-gutter">
                     <div class="space-y-2">
-                        <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Username</label>
+                        <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Email</label>
                         <div class="relative">
-                            <input class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none" type="text" placeholder="new_user_alpha"/>
+                            <input id="email" class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none" type="email" placeholder="new_user@example.com" required/>
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm">alternate_email</span>
                         </div>
                     </div>
                     <div class="space-y-2">
                         <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Full Name</label>
-                        <input class="w-full bg-surface-container-low border border-outline-variant p-4 font-body-md text-body-md text-on-surface focus:border-tertiary focus:ring-0 outline-none" placeholder="John Doe" type="text"/>
+                        <input id="name" class="w-full bg-surface-container-low border border-outline-variant p-4 font-body-md text-body-md text-on-surface focus:border-tertiary focus:ring-0 outline-none" placeholder="John Doe" type="text" required/>
                     </div>
                 </div>
                 <div class="space-y-2">
                     <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Password</label>
                     <div class="relative">
-                        <input class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none" type="password" placeholder="••••••••••••"/>
-                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant" type="button">
+                        <input id="password" class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none" type="password" placeholder="••••••••••••" required minlength="8"/>
+                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant" type="button" onclick="const p=document.getElementById('password'); p.type=p.type==='password'?'text':'password'">
                             <span class="material-symbols-outlined text-sm">visibility_off</span>
                         </button>
                     </div>
-                    <p class="font-label-sm text-[11px] text-on-surface-variant opacity-60">MINIMUM 12 CHARACTERS WITH SYMBOL ENCRYPTION REQUIRED</p>
+                    <p class="font-label-sm text-[11px] text-on-surface-variant opacity-60">MINIMUM 8 CHARACTERS REQUIRED</p>
                 </div>
                 <div class="space-y-2">
                     <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Role Assignment</label>
                     <div class="relative">
-                        <select class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none appearance-none cursor-pointer">
-                            <option value="user">USER (STANDARD ACCESS)</option>
-                            <option selected value="admin">ADMIN (ROOT PRIVILEGES)</option>
-                            <option value="read-only">READ-ONLY (AUDIT MODE)</option>
+                        <select id="role_id" class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none appearance-none cursor-pointer" required>
+                            <!-- Roles populated via JS -->
                         </select>
                         <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined pointer-events-none text-tertiary">expand_more</span>
                     </div>
                 </div>
                 <div class="flex gap-4 pt-4">
                     <button id="cancel-modal-btn" class="flex-1 border border-outline-variant py-4 font-label-sm text-label-sm font-bold tracking-widest text-on-surface-variant hover:bg-surface-container-high transition-all" type="button">CANCEL</button>
-                    <button class="flex-1 bg-primary text-on-primary py-4 font-label-sm text-label-sm font-bold tracking-widest hover:bg-tertiary hover:text-on-tertiary transition-all" type="button" onclick="closeModal()">SAVE USER</button>
+                    <button id="submit-btn" class="flex-1 bg-primary text-on-primary py-4 font-label-sm text-label-sm font-bold tracking-widest hover:bg-tertiary hover:text-on-tertiary transition-all" type="submit">SAVE USER</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- JavaScript for Modal Animation -->
+    <!-- JavaScript for API Integration and Modal -->
     <script>
+        const token = localStorage.getItem('token');
+        const userStr = localStorage.getItem('user');
+        
+        if (!token || !userStr) {
+            window.location.href = '/login.html';
+        } else {
+            const user = JSON.parse(userStr);
+            if (user.role === 'User') {
+                window.location.href = '/compute.html';
+            }
+        }
+
+        async function fetchApi(endpoint, options = {}) {
+            const headers = {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json',
+                ...options.headers
+            };
+            const response = await fetch(endpoint, { ...options, headers });
+            
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                alert('Session expired or unauthorized access.');
+                window.location.href = '/login.html';
+                throw new Error('Unauthorized');
+            }
+            return response;
+        }
+
         const modal = document.getElementById('user-modal');
         const modalContent = document.getElementById('user-modal-content');
         const addBtn = document.getElementById('add-user-btn');
         const closeBtn = document.getElementById('close-modal-btn');
         const cancelBtn = document.getElementById('cancel-modal-btn');
         const backdrop = document.getElementById('user-modal-backdrop');
+        const userForm = document.getElementById('user-form');
+        const userTableBody = document.getElementById('user-table-body');
+        const roleSelect = document.getElementById('role_id');
+        const modalTitle = document.getElementById('modal-title');
+        const submitBtn = document.getElementById('submit-btn');
+
+        let allUsers = [];
+        let currentEditUserId = null;
 
         function openModal() {
             modal.classList.remove('opacity-0', 'pointer-events-none');
@@ -305,12 +287,161 @@
             modal.classList.add('opacity-0', 'pointer-events-none');
             modalContent.classList.remove('scale-100');
             modalContent.classList.add('scale-95');
+            userForm.reset();
         }
 
-        addBtn.addEventListener('click', openModal);
+        addBtn.addEventListener('click', () => {
+            currentEditUserId = null;
+            modalTitle.textContent = 'Add New User';
+            submitBtn.textContent = 'SAVE USER';
+            document.getElementById('password').required = true;
+            document.getElementById('password').placeholder = '••••••••••••';
+            openModal();
+        });
         closeBtn.addEventListener('click', closeModal);
         cancelBtn.addEventListener('click', closeModal);
         backdrop.addEventListener('click', closeModal);
+
+        async function loadUsers() {
+            try {
+                const res = await fetchApi('/user');
+                const json = await res.json();
+                if (json.data) {
+                    allUsers = json.data;
+                    renderUsers(json.data);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderUsers(users) {
+            userTableBody.innerHTML = '';
+            users.forEach(user => {
+                const roleBadge = (user.role === 'Super Admin' || user.role === 'Admin')
+                    ? `<span class="bg-on-tertiary-fixed-variant text-tertiary px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">${user.role?.toUpperCase() || ''}</span>`
+                    : `<span class="border border-outline-variant text-on-surface-variant px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">${user.role?.toUpperCase() || 'USER'}</span>`;
+                
+                const statusBadge = user.is_active
+                    ? `<div class="flex items-center gap-2"><div class="w-2 h-2 bg-tertiary"></div><span class="font-label-sm text-label-sm opacity-60">ACTIVE</span></div>`
+                    : `<div class="flex items-center gap-2"><div class="w-2 h-2 bg-error opacity-50"></div><span class="font-label-sm text-label-sm opacity-40">INACTIVE</span></div>`;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-surface-container transition-colors group';
+                tr.innerHTML = `
+                    <td class="p-4 font-label-sm text-label-sm text-on-surface">${user.email}</td>
+                    <td class="p-4 font-body-md text-body-md text-on-surface">${user.name}</td>
+                    <td class="p-4">${roleBadge}</td>
+                    <td class="p-4">${statusBadge}</td>
+                    <td class="p-4 text-right">
+                        <button class="text-on-surface-variant hover:text-tertiary transition-colors mr-3" onclick="editUser(${user.id})"><span class="material-symbols-outlined text-sm">edit</span></button>
+                        <button class="text-on-surface-variant hover:text-error transition-colors" onclick="deleteUser(${user.id})"><span class="material-symbols-outlined text-sm">delete</span></button>
+                    </td>
+                `;
+                userTableBody.appendChild(tr);
+            });
+            document.getElementById('user-count').textContent = `SHOWING ${users.length} USERS`;
+        }
+
+        async function loadRoles() {
+            try {
+                const res = await fetchApi('/user/roles');
+                const json = await res.json();
+                if (json.data) {
+                    roleSelect.innerHTML = '';
+                    json.data.forEach(role => {
+                        const option = document.createElement('option');
+                        option.value = role.id;
+                        option.textContent = role.name.toUpperCase();
+                        roleSelect.appendChild(option);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function editUser(id) {
+            const user = allUsers.find(u => u.id === id);
+            if (!user) return;
+            
+            currentEditUserId = id;
+            modalTitle.textContent = 'Edit User';
+            submitBtn.textContent = 'UPDATE USER';
+            
+            document.getElementById('email').value = user.email;
+            document.getElementById('name').value = user.name;
+            document.getElementById('password').required = false;
+            document.getElementById('password').value = '';
+            document.getElementById('password').placeholder = 'Leave blank to keep current';
+            
+            for(let option of roleSelect.options) {
+                if (user.role && option.text === user.role.toUpperCase()) {
+                    roleSelect.value = option.value;
+                    break;
+                }
+            }
+            openModal();
+        }
+
+        userForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const password = document.getElementById('password').value;
+            const role_id = parseInt(document.getElementById('role_id').value);
+
+            const payload = { email, name, role_id };
+            if (password) payload.password = password;
+
+            try {
+                const url = currentEditUserId ? `/user/${currentEditUserId}` : '/user';
+                const method = currentEditUserId ? 'PUT' : 'POST';
+                
+                const res = await fetchApi(url, {
+                    method: method,
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                
+                if (res.ok) {
+                    closeModal();
+                    loadUsers();
+                } else {
+                    let msg = json.message || 'Failed to save user';
+                    if (json.errors) msg += ': ' + JSON.stringify(json.errors);
+                    alert(msg);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error saving user');
+            }
+        });
+
+        async function deleteUser(id) {
+            if (!confirm('Are you sure you want to delete this user?')) return;
+            try {
+                const res = await fetchApi(`/user/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    loadUsers();
+                } else {
+                    const json = await res.json();
+                    alert(json.message || 'Failed to delete user');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        });
+
+        // Initialize App
+        loadUsers();
+        loadRoles();
     </script>
 </body>
 </html>

@@ -56,7 +56,10 @@ $app->group('/compute', function (\Slim\Routing\RouteCollectorProxy $group) {
 
 // Home/Healthcheck route
 $app->get('/', function (Request $request, Response $response) {
-    $response->getBody()->write(json_encode(["status" => "Authentication Service is running"]));
+    if (strpos($request->getHeaderLine('Accept'), 'text/html') !== false) {
+        return $response->withHeader('Location', '/compute.html')->withStatus(302);
+    }
+    $response->getBody()->write(json_encode(["status" => "health"]));
     return $response->withHeader('Content-Type', 'application/json');
 });
 

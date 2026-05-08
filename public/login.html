@@ -118,10 +118,11 @@
                                         class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">
                                         Authorized Personnel Only</p>
                         </div>
-                        <form class="space-y-gutter">
+                        <form class="space-y-gutter" id="loginForm">
+                                <div id="login-error" class="hidden bg-error text-on-error p-3 text-label-sm font-label-sm rounded mb-4"></div>
                                 <div class="space-y-unit">
                                         <label class="font-label-sm text-label-sm text-on-surface-variant uppercase"
-                                                for="username">Username</label>
+                                                for="email">Email</label>
                                         <div class="relative group">
                                                 <div
                                                         class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -129,7 +130,7 @@
                                                                 data-icon="alternate_email">alternate_email</span>
                                                 </div>
                                                 <input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-tertiary focus:ring-0 text-on-surface font-label-sm text-label-sm py-4 pl-10 transition-all outline-none"
-                                                        id="username" placeholder="ROOT_ADMIN" type="text" />
+                                                        id="email" placeholder="admin@example.com" type="email" required />
                                         </div>
                                 </div>
                                 <div class="space-y-unit">
@@ -183,6 +184,60 @@
                                 href="#">Status</a>
                 </div>
         </footer>
+        <script>
+                if (localStorage.getItem('token')) {
+                        const user = JSON.parse(localStorage.getItem('user') || '{}');
+                        if (user.role === 'User') {
+                                window.location.replace('/compute.html');
+                        } else {
+                                window.location.replace('/users.html');
+                        }
+                }
+                document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                        e.preventDefault();
+                        const email = document.getElementById('email').value;
+                        const password = document.getElementById('password').value;
+                        const errorDiv = document.getElementById('login-error');
+                        const submitBtn = this.querySelector('button[type="submit"]');
+                        
+                        errorDiv.classList.add('hidden');
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'LOGGING IN...';
+                        
+                        try {
+                                const res = await fetch('/auth/login', {
+                                        method: 'POST',
+                                        headers: {'Content-Type': 'application/json'},
+                                        body: JSON.stringify({ email, password })
+                                });
+                                const data = await res.json();
+                                
+                                if (res.ok) {
+                                        localStorage.setItem('token', data.data.token);
+                                        localStorage.setItem('user', JSON.stringify(data.data.user));
+                                        if (data.data.user && data.data.user.role === 'User') {
+                                                window.location.href = '/compute.html';
+                                        } else {
+                                                window.location.href = '/users.html';
+                                        }
+                                } else {
+                                        let errorMsg = data.message || 'Login failed';
+                                        if (data.errors) {
+                                                errorMsg += ': ' + JSON.stringify(data.errors);
+                                        }
+                                        errorDiv.textContent = errorMsg;
+                                        errorDiv.classList.remove('hidden');
+                                        submitBtn.disabled = false;
+                                        submitBtn.textContent = 'LOGIN';
+                                }
+                        } catch (err) {
+                                errorDiv.textContent = 'Network error: ' + err.message;
+                                errorDiv.classList.remove('hidden');
+                                submitBtn.disabled = false;
+                                submitBtn.textContent = 'LOGIN';
+                        }
+                });
+        </script>
 </body>
 
 </html>

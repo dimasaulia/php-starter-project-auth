@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Compute - SPASI TECHNICAL TEST</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#363943",
+                      "surface-container": "#1c1f28",
+                      "inverse-surface": "#e0e2ee",
+                      "primary": "#c1c6db",
+                      "on-surface": "#e0e2ee",
+                      "on-error": "#690005",
+                      "surface-variant": "#32343e",
+                      "surface-container-highest": "#32343e",
+                      "on-primary-fixed-variant": "#414658",
+                      "secondary-fixed": "#e2e2e2",
+                      "tertiary-fixed": "#c0e8ff",
+                      "primary-container": "#0b1120",
+                      "secondary-container": "#454747",
+                      "on-primary-fixed": "#151b2b",
+                      "background": "#10131c",
+                      "on-primary": "#2a3040",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#2f3131",
+                      "error-container": "#93000a",
+                      "secondary": "#c6c6c7",
+                      "surface-dim": "#10131c",
+                      "on-tertiary-container": "#0087b1",
+                      "on-surface-variant": "#c6c6cd",
+                      "inverse-on-surface": "#2d303a",
+                      "on-secondary-container": "#b4b5b5",
+                      "primary-fixed-dim": "#c1c6db",
+                      "tertiary-container": "#00141d",
+                      "on-primary-container": "#777c90",
+                      "outline": "#909097",
+                      "inverse-primary": "#585e70",
+                      "on-secondary-fixed-variant": "#454747",
+                      "surface": "#10131c",
+                      "tertiary-fixed-dim": "#71d2ff",
+                      "surface-container-high": "#272a33",
+                      "primary-fixed": "#dde2f8",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "surface-container-low": "#181b24",
+                      "surface-tint": "#c1c6db",
+                      "on-background": "#e0e2ee",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "on-tertiary-fixed": "#001e2b",
+                      "outline-variant": "#45464c",
+                      "on-tertiary": "#003547",
+                      "surface-container-lowest": "#0b0e16",
+                      "on-tertiary-fixed-variant": "#004d66",
+                      "tertiary": "#71d2ff",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1280px",
+                      "unit": "4px",
+                      "margin": "48px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Geist", "sans-serif"],
+                      "label-sm": ["JetBrains Mono", "monospace"],
+                      "headline-xl": ["Newsreader", "serif"],
+                      "body-md": ["Geist", "sans-serif"],
+                      "headline-lg": ["Newsreader", "serif"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "label-sm": ["13px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #10131c;
+            color: #e0e2ee;
+            font-family: 'Geist', sans-serif;
+        }
+        .technical-border {
+            border: 1px solid #45464c;
+        }
+        .active-indicator {
+            position: relative;
+        }
+        .active-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #71d2ff;
+        }
+        .glass-panel {
+            background: rgba(28, 31, 40, 0.6);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<header class="bg-surface fixed top-0 w-full z-50 border-b border-outline-variant h-16 flex justify-between items-center px-margin">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg tracking-tighter font-bold text-on-surface">SPASI TECHNICAL TEST</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="users.html" id="menu-user">User</a>
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-tertiary pb-1" href="compute.html" id="menu-compute">Compute</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-on-surface cursor-pointer">ID</span>
+<span class="opacity-30">|</span>
+<span class="hover:text-on-surface cursor-pointer">EN</span>
+</div>
+<button id="logout-btn" class="bg-error text-on-error font-label-sm text-label-sm px-6 py-2 border border-outline hover:opacity-80 active:scale-95 transition-all duration-200">
+                LOGOUT
+            </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-margin px-margin max-w-container-max mx-auto w-full">
+<div class="mb-12 text-center">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Fibonacci Generator</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                Calculate and visualize complex Fibonacci sequences within a technical coordinate system. 
+                Enter your matrix dimensions to begin sequence generation.
+            </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Input Section -->
+<section class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest p-8 border border-outline-variant shadow-sm">
+<h2 class="font-label-sm text-label-sm uppercase tracking-widest text-tertiary mb-6">Configuration</h2>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Number of Rows</label>
+<input class="w-full bg-surface-container border border-outline-variant focus:border-tertiary text-on-surface font-label-sm p-3 outline-none transition-colors" placeholder="e.g. 3" type="number" value="3"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Number of Columns</label>
+<input class="w-full bg-surface-container border border-outline-variant focus:border-tertiary text-on-surface font-label-sm p-3 outline-none transition-colors" placeholder="e.g. 3" type="number" value="3" min="1" max="12"/>
+</div>
+<button id="generate-btn" class="w-full bg-on-surface text-surface py-4 font-label-sm text-label-sm font-bold tracking-widest hover:bg-tertiary transition-colors duration-300" type="submit">
+                            GENERATE
+                        </button>
+</form>
+</div>
+<div class="border border-outline-variant p-6 bg-surface-container-high/20">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<div class="space-y-2">
+<p class="font-label-sm text-label-sm text-on-surface">Sequence Logic</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                The generator uses the standard Fn = Fn-1 + Fn-2 formula starting with 0 and 1. Values are populated from left-to-right, top-to-bottom.
+                            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Results Section -->
+<section class="lg:col-span-8">
+<div class="bg-surface-container-lowest border border-outline-variant min-h-[400px] flex flex-col">
+<div class="border-b border-outline-variant p-4 flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-tertiary rounded-full"></span>
+<span class="font-label-sm text-label-sm text-on-surface">OUTPUT_MATRIX_VIEW</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer hover:text-on-surface">download</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer hover:text-on-surface">content_copy</span>
+</div>
+</div>
+<div class="flex-grow p-8 flex items-start justify-center overflow-auto">
+<!-- Fibonacci Grid Output -->
+<div id="grid-container" class="grid gap-1 w-max h-max">
+<!-- Populated by JS -->
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-lowest text-center">
+<p id="performance-text" class="font-label-sm text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Compute Performance: 0.000ms | Data Node: SG-East-01</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-gutter px-margin flex flex-col md:flex-row justify-between items-center mt-auto border-t border-outline-variant bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">© 2024 SPASI TECHNICAL TEST. ALL RIGHTS RESERVED.</span>
+<div class="flex gap-8 mt-4 md:mt-0">
+<a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">API Documentation</a>
+<a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Status</a>
+</div>
+</footer>
+<script>
+    // Auth Check
+    const token = localStorage.getItem('token');
+    const userStr = localStorage.getItem('user');
+
+
+    if (!token || !userStr) {
+        window.location.href = '/login.html';
+    } else {
+        const user = JSON.parse(userStr);
+        if (user.role === 'User') {
+            document.getElementById('menu-user').style.display = 'none';
+        }
+    }
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login.html';
+    });
+
+    const form = document.querySelector('form');
+    const rowsInput = document.querySelectorAll('input[type="number"]')[0];
+    const colsInput = document.querySelectorAll('input[type="number"]')[1];
+    const gridContainer = document.getElementById('grid-container');
+    const performanceText = document.getElementById('performance-text');
+
+    function generateFibonacci(rows, cols) {
+        const t0 = performance.now();
+        const total = rows * cols;
+        const fib = [0, 1];
+        
+        for (let i = 2; i < total; i++) {
+            fib[i] = fib[i - 1] + fib[i - 2];
+        }
+
+        // Update Grid Columns
+        gridContainer.className = gridContainer.className.replace(/grid-cols-\d+/, '');
+        gridContainer.classList.add(`grid-cols-${cols}`);
+        gridContainer.innerHTML = '';
+
+        for (let i = 0; i < total; i++) {
+            const val = total === 1 ? 0 : fib[i];
+            const cell = document.createElement('div');
+            cell.className = 'border border-outline-variant flex flex-col justify-center items-center p-4 bg-surface-container-high hover:bg-surface-variant transition-colors group w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 overflow-hidden break-all';
+            cell.innerHTML = `
+                <span class="text-xs font-label-sm text-tertiary/40 mb-2 group-hover:text-tertiary">f(${i})</span>
+                <span class="font-headline-lg text-on-surface text-center">${val}</span>
+            `;
+            gridContainer.appendChild(cell);
+        }
+        
+        const t1 = performance.now();
+        performanceText.textContent = `Compute Performance: ${(t1 - t0).toFixed(3)}ms | Data Node: SG-East-01`;
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rows = parseInt(rowsInput.value);
+        const cols = parseInt(colsInput.value);
+        if (isNaN(rows) || isNaN(cols) || rows <= 0 || cols <= 0) return;
+        generateFibonacci(rows, cols);
+    });
+
+    // Initial generate
+    generateFibonacci(3, 3);
+</script>
+</body></html>
