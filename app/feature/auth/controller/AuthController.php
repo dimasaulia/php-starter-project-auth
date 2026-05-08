@@ -31,7 +31,7 @@ class AuthController
         } catch (\InvalidArgumentException $e) {
             // Validation Error
             AppLogger::info('Validation Failed', ['error' => $e->getMessage()]);
-            return ApiResponse::error($response, $request, 'auth.invalid_form', 400);
+            return ApiResponse::validationError($response, $request, 'auth.invalid_form', $e->getMessage());
         } catch (\Exception $e) {
             $message = $e->getMessage();
             if (in_array($message, ['auth.invalid_credentials'])) {
@@ -56,7 +56,7 @@ class AuthController
         } catch (\InvalidArgumentException $e) {
             // Validation Error
             AppLogger::info('Validation Failed', ['error' => $e->getMessage()]);
-            return ApiResponse::error($response, $request, 'auth.invalid_form', 400);
+            return ApiResponse::validationError($response, $request, 'auth.invalid_form', $e->getMessage());
         } catch (\Exception $e) {
             $message = $e->getMessage();
             if (in_array($message, ['auth.email_exists', 'user.default_role_not_found.error'])) {

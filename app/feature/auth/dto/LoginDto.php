@@ -19,6 +19,12 @@ class LoginDto
             'password' => 'required'
         ]);
 
+        $validation->setMessages([
+            'email:required'    => 'user.validation.email_required',
+            'email:email'       => 'user.validation.email_invalid',
+            'password:required' => 'user.validation.password_required',
+        ]);
+
         $validation->validate();
 
         if ($validation->fails()) {

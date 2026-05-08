@@ -36,6 +36,17 @@ $app->group('/auth', function (\Slim\Routing\RouteCollectorProxy $group) {
 // Feature: User Routes
 $app->group('/user', function (\Slim\Routing\RouteCollectorProxy $group) {
     $group->get('/profile', \App\Feature\User\Controller\UserController::class . ':profile');
+
+    // CRUD Operations (Protected by RoleMiddleware)
+    $group->group('', function (\Slim\Routing\RouteCollectorProxy $crudGroup) {
+        $crudGroup->get('/roles', \App\Feature\User\Controller\UserController::class . ':roles');
+        $crudGroup->get('', \App\Feature\User\Controller\UserController::class . ':index');
+        $crudGroup->post('', \App\Feature\User\Controller\UserController::class . ':store');
+        $crudGroup->get('/{id:[0-9]+}', \App\Feature\User\Controller\UserController::class . ':show');
+        $crudGroup->put('/{id:[0-9]+}', \App\Feature\User\Controller\UserController::class . ':update');
+        $crudGroup->delete('/{id:[0-9]+}', \App\Feature\User\Controller\UserController::class . ':destroy');
+    })->add(new \App\Common\Middleware\RoleMiddleware(['Super Admin']));
+
 })->add(new \App\Common\Middleware\AuthMiddleware());
 
 // Feature: Compute Routes

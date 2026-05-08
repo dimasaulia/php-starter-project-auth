@@ -42,6 +42,28 @@ class ApiResponse
             ->withStatus($status);
     }
 
+    public static function validationError(Response $response, Request $request, string $messageKey, string $errorJson, int $status = 400): Response
+    {
+        $lang = self::getLanguage($request);
+        $rawErrors = json_decode($errorJson, true) ?? [];
+        
+        $translatedErrors = [];
+        foreach ($rawErrors as $field => $key) {
+            $translatedErrors[$field] = Translator::translate($key, $lang);
+        }
+
+        $payload = [
+            'success' => false,
+            'message' => Translator::translate($messageKey, $lang),
+            'errors' => $translatedErrors
+        ];
+
+        $response->getBody()->write(json_encode($payload));
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus($status);
+    }
+
     private static function getLanguage(Request $request): string
     {
         $acceptLanguage = $request->getHeaderLine('Accept-Language');

@@ -66,6 +66,7 @@ class AuthService
             'iss' => 'auth_system',
             'sub' => $user->id,
             'email' => $user->email,
+            'role' => $user->role ? $user->role->name : 'User',
             'iat' => time(),
             'exp' => time() + $expiresIn
         ];

@@ -21,6 +21,13 @@ class RegisterDto
             'name'     => 'nullable'
         ]);
 
+        $validation->setMessages([
+            'email:required'    => 'user.validation.email_required',
+            'email:email'       => 'user.validation.email_invalid',
+            'password:required' => 'user.validation.password_required',
+            'password:min'      => 'user.validation.password_min',
+        ]);
+
         $validation->validate();
 
         if ($validation->fails()) {
