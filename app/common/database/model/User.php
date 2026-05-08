@@ -8,9 +8,9 @@ class User extends Model
 {
     protected $table = 'users';
 
-    // Since we are using UUID, we must tell Eloquent not to expect auto-incrementing integer IDs
-    protected $keyType = 'string';
-    public $incrementing = false;
+    // We are using auto-incrementing integer IDs (Eloquent default)
+    protected $keyType = 'int';
+    public $incrementing = true;
 
     protected $fillable = [
         'id',
