@@ -14,6 +14,7 @@ class User extends Model
 
     protected $fillable = [
         'id',
+        'role_id',
         'email',
         'password',
         'name',
@@ -23,6 +24,11 @@ class User extends Model
     protected $hidden = [
         'password',
     ];
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'role_id', 'id');
+    }
 
     // Disable default Eloquent timestamps if we want to manage it ourselves or let DB do it, 
     // but by default Eloquent expects created_at and updated_at. We leave it true.
