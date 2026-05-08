@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-container-low": "#181b24",
+                        "surface-container-lowest": "#0b0e16",
+                        "on-tertiary-container": "#0087b1",
+                        "on-secondary": "#2f3131",
+                        "on-background": "#e0e2ee",
+                        "on-surface": "#e0e2ee",
+                        "surface-container-highest": "#32343e",
+                        "inverse-on-surface": "#2d303a",
+                        "inverse-surface": "#e0e2ee",
+                        "on-tertiary-fixed": "#001e2b",
+                        "on-primary-fixed": "#151b2b",
+                        "primary-fixed-dim": "#c1c6db",
+                        "surface-tint": "#c1c6db",
+                        "secondary": "#c6c6c7",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface": "#10131c",
+                        "tertiary": "#71d2ff",
+                        "on-tertiary-fixed-variant": "#004d66",
+                        "on-tertiary": "#003547",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#c6c6cd",
+                        "primary-container": "#0b1120",
+                        "surface-container": "#1c1f28",
+                        "secondary-container": "#454747",
+                        "on-primary": "#2a3040",
+                        "on-primary-fixed-variant": "#414658",
+                        "primary": "#c1c6db",
+                        "surface-bright": "#363943",
+                        "tertiary-container": "#00141d",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#45464c",
+                        "tertiary-fixed": "#c0e8ff",
+                        "background": "#10131c",
+                        "on-secondary-container": "#b4b5b5",
+                        "on-primary-container": "#777c90",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-variant": "#32343e",
+                        "surface-dim": "#10131c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "headline-xl": ["Newsreader"],
+                        "headline-lg": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["13px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #10131c;
+            color: #e0e2ee;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header class="bg-surface dark:bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin h-16 fixed top-0 z-50">
+        <div class="flex items-center gap-gutter">
+            <span class="font-headline-lg text-headline-lg tracking-tighter font-bold text-on-surface">SPASI TECHNICAL TEST</span>
+            <nav class="hidden md:flex gap-gutter items-center h-full pt-1 ml-4">
+                <a class="font-label-sm text-label-sm text-tertiary border-b-2 border-tertiary h-full flex items-center px-2" href="#">User</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors h-full flex items-center px-2" href="#">Compute</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative hidden lg:block">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                <input class="bg-surface-container-low border border-outline-variant py-2 pl-10 pr-4 text-xs font-label-sm focus:border-tertiary focus:ring-0 outline-none w-64" placeholder="SEARCH SYSTEM..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors px-2 py-1">
+                    ID | <span class="text-on-surface">EN</span>
+                </button>
+                <button class="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-2 hover:opacity-80 active:scale-95 transition-all">LOGIN</button>
+            </div>
+        </div>
+    </header>
+    <div class="flex min-h-screen pt-16">
+        <!-- Main Content (Full Width) -->
+        <main class="flex-1 p-margin bg-background relative overflow-y-auto">
+            <header class="flex justify-between items-end mb-gutter">
+                <div>
+                    <h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">User Management</h1>
+                    <p class="text-on-surface-variant max-w-2xl font-body-md text-body-md">Configure access control levels and manage administrative credentials for the TEGAS compute cluster.</p>
+                </div>
+                <button id="add-user-btn" class="bg-primary text-on-primary px-8 py-3 font-label-sm text-label-sm font-bold tracking-wider hover:bg-tertiary hover:text-on-tertiary transition-all">
+                    ADD NEW USER
+                </button>
+            </header>
+            
+            <!-- Data Table Card -->
+            <section class="border border-outline-variant bg-surface-container-lowest">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-outline-variant bg-surface-container-low">
+                                <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Username</th>
+                                <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Name</th>
+                                <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Role</th>
+                                <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Status</th>
+                                <th class="p-4 font-label-sm text-label-sm text-tertiary uppercase tracking-widest text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant">
+                            <tr class="hover:bg-surface-container transition-colors group">
+                                <td class="p-4 font-label-sm text-label-sm text-on-surface">admin_root</td>
+                                <td class="p-4 font-body-md text-body-md text-on-surface">Erik Magnusson</td>
+                                <td class="p-4">
+                                    <span class="bg-on-tertiary-fixed-variant text-tertiary px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">ADMIN</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-tertiary"></div>
+                                        <span class="font-label-sm text-label-sm opacity-60">ACTIVE</span>
+                                    </div>
+                                </td>
+                                <td class="p-4 text-right">
+                                    <button class="text-on-surface-variant hover:text-tertiary transition-colors mr-3"><span class="material-symbols-outlined text-sm">edit</span></button>
+                                    <button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container transition-colors group">
+                                <td class="p-4 font-label-sm text-label-sm text-on-surface">dev_ops_01</td>
+                                <td class="p-4 font-body-md text-body-md text-on-surface">Sarah Chen</td>
+                                <td class="p-4">
+                                    <span class="border border-outline-variant text-on-surface-variant px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">USER</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-tertiary"></div>
+                                        <span class="font-label-sm text-label-sm opacity-60">ACTIVE</span>
+                                    </div>
+                                </td>
+                                <td class="p-4 text-right">
+                                    <button class="text-on-surface-variant hover:text-tertiary transition-colors mr-3"><span class="material-symbols-outlined text-sm">edit</span></button>
+                                    <button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface-container transition-colors group">
+                                <td class="p-4 font-label-sm text-label-sm text-on-surface">research_alpha</td>
+                                <td class="p-4 font-body-md text-body-md text-on-surface">Julian Thorne</td>
+                                <td class="p-4">
+                                    <span class="border border-outline-variant text-on-surface-variant px-2 py-1 text-[10px] font-bold font-label-sm tracking-tighter">USER</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 bg-error opacity-50"></div>
+                                        <span class="font-label-sm text-label-sm opacity-40">INACTIVE</span>
+                                    </div>
+                                </td>
+                                <td class="p-4 text-right">
+                                    <button class="text-on-surface-variant hover:text-tertiary transition-colors mr-3"><span class="material-symbols-outlined text-sm">edit</span></button>
+                                    <button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">delete</span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 border-t border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">SHOWING 3 OF 128 USERS</span>
+                    <div class="flex gap-1">
+                        <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary transition-all"><span class="material-symbols-outlined">chevron_left</span></button>
+                        <button class="w-8 h-8 flex items-center justify-center border border-tertiary bg-surface-container-high text-tertiary font-label-sm text-label-sm">1</button>
+                        <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary font-label-sm text-label-sm">2</button>
+                        <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary font-label-sm text-label-sm">3</button>
+                        <button class="w-8 h-8 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:border-tertiary transition-all"><span class="material-symbols-outlined">chevron_right</span></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Section -->
+            <footer class="w-full py-gutter px-0 flex flex-col md:flex-row justify-between items-center mt-margin border-t border-outline-variant">
+                <div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4 md:mb-0">© 2026 SPASI_TECHNICAL_TEST. ALL RIGHTS RESERVED.</div>
+                <div class="flex flex-wrap justify-center gap-gutter">
+                    <a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Privacy Policy</a>
+                    <a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Terms of Service</a>
+                    <a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">API Documentation</a>
+                    <a class="font-label-sm text-label-sm text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Status</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal Pop-up Overlay (Hidden initially with smooth transition classes) -->
+    <div id="user-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-gutter opacity-0 pointer-events-none transition-opacity duration-300 ease-out">
+        <!-- Backdrop -->
+        <div id="user-modal-backdrop" class="absolute inset-0 bg-background/80 backdrop-blur-sm cursor-pointer"></div>
+        
+        <!-- Modal Content -->
+        <div id="user-modal-content" class="relative bg-surface border border-outline-variant w-full max-w-xl shadow-2xl scale-95 transition-transform duration-300 ease-out">
+            <div class="p-gutter border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Add New User</h2>
+                <button id="close-modal-btn" class="text-on-surface-variant hover:text-on-surface transition-colors p-2">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form class="p-gutter space-y-gutter">
+                <div class="grid grid-cols-2 gap-gutter">
+                    <div class="space-y-2">
+                        <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Username</label>
+                        <div class="relative">
+                            <input class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none" type="text" placeholder="new_user_alpha"/>
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm">alternate_email</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Full Name</label>
+                        <input class="w-full bg-surface-container-low border border-outline-variant p-4 font-body-md text-body-md text-on-surface focus:border-tertiary focus:ring-0 outline-none" placeholder="John Doe" type="text"/>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Password</label>
+                    <div class="relative">
+                        <input class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none" type="password" placeholder="••••••••••••"/>
+                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant" type="button">
+                            <span class="material-symbols-outlined text-sm">visibility_off</span>
+                        </button>
+                    </div>
+                    <p class="font-label-sm text-[11px] text-on-surface-variant opacity-60">MINIMUM 12 CHARACTERS WITH SYMBOL ENCRYPTION REQUIRED</p>
+                </div>
+                <div class="space-y-2">
+                    <label class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest block">Role Assignment</label>
+                    <div class="relative">
+                        <select class="w-full bg-surface-container-low border border-outline-variant p-4 font-label-sm text-label-sm text-on-surface focus:border-tertiary focus:ring-0 outline-none appearance-none cursor-pointer">
+                            <option value="user">USER (STANDARD ACCESS)</option>
+                            <option selected value="admin">ADMIN (ROOT PRIVILEGES)</option>
+                            <option value="read-only">READ-ONLY (AUDIT MODE)</option>
+                        </select>
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined pointer-events-none text-tertiary">expand_more</span>
+                    </div>
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button id="cancel-modal-btn" class="flex-1 border border-outline-variant py-4 font-label-sm text-label-sm font-bold tracking-widest text-on-surface-variant hover:bg-surface-container-high transition-all" type="button">CANCEL</button>
+                    <button class="flex-1 bg-primary text-on-primary py-4 font-label-sm text-label-sm font-bold tracking-widest hover:bg-tertiary hover:text-on-tertiary transition-all" type="button" onclick="closeModal()">SAVE USER</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript for Modal Animation -->
+    <script>
+        const modal = document.getElementById('user-modal');
+        const modalContent = document.getElementById('user-modal-content');
+        const addBtn = document.getElementById('add-user-btn');
+        const closeBtn = document.getElementById('close-modal-btn');
+        const cancelBtn = document.getElementById('cancel-modal-btn');
+        const backdrop = document.getElementById('user-modal-backdrop');
+
+        function openModal() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+
+        addBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        cancelBtn.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+    </script>
+</body>
+</html>

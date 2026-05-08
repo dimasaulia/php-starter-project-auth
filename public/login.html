@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Geist:wght@100..900&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <style>
+                .material-symbols-outlined {
+                        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                }
+        </style>
+        <script id="tailwind-config">
+                tailwind.config = {
+                        darkMode: "class",
+                        theme: {
+                                extend: {
+                                        "colors": {
+                                                "on-secondary-fixed-variant": "#454747",
+                                                "surface-container-low": "#181b24",
+                                                "surface-container-lowest": "#0b0e16",
+                                                "on-tertiary-container": "#0087b1",
+                                                "on-secondary": "#2f3131",
+                                                "on-background": "#e0e2ee",
+                                                "on-surface": "#e0e2ee",
+                                                "surface-container-highest": "#32343e",
+                                                "inverse-on-surface": "#2d303a",
+                                                "inverse-surface": "#e0e2ee",
+                                                "on-tertiary-fixed": "#001e2b",
+                                                "on-primary-fixed": "#151b2b",
+                                                "primary-fixed-dim": "#c1c6db",
+                                                "surface-tint": "#c1c6db",
+                                                "secondary": "#c6c6c7",
+                                                "on-secondary-fixed": "#1a1c1c",
+                                                "surface": "#10131c",
+                                                "tertiary": "#71d2ff",
+                                                "on-tertiary-fixed-variant": "#004d66",
+                                                "on-tertiary": "#003547",
+                                                "on-error-container": "#ffdad6",
+                                                "on-error": "#690005",
+                                                "on-surface-variant": "#c6c6cd",
+                                                "primary-container": "#0b1120",
+                                                "surface-container": "#1c1f28",
+                                                "secondary-container": "#454747",
+                                                "on-primary": "#2a3040",
+                                                "on-primary-fixed-variant": "#414658",
+                                                "primary": "#c1c6db",
+                                                "surface-bright": "#363943",
+                                                "tertiary-container": "#00141d",
+                                                "error": "#ffb4ab",
+                                                "outline-variant": "#45464c",
+                                                "tertiary-fixed": "#c0e8ff",
+                                                "background": "#10131c",
+                                                "on-secondary-container": "#b4b5b5",
+                                                "on-primary-container": "#777c90",
+                                                "secondary-fixed": "#e2e2e2",
+                                                "surface-variant": "#32343e",
+                                                "surface-dim": "#10131c"
+                                        },
+                                        "borderRadius": {
+                                                "DEFAULT": "0.125rem",
+                                                "lg": "0.25rem",
+                                                "xl": "0.5rem",
+                                                "full": "0.75rem"
+                                        },
+                                        "spacing": {
+                                                "container-max": "1280px",
+                                                "unit": "4px",
+                                                "gutter": "24px",
+                                                "margin": "48px"
+                                        },
+                                        "fontFamily": {
+                                                "body-lg": ["Geist"],
+                                                "label-sm": ["JetBrains Mono"],
+                                                "body-md": ["Geist"],
+                                                "headline-xl": ["Newsreader"],
+                                                "headline-lg": ["Newsreader"]
+                                        },
+                                        "fontSize": {
+                                                "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                                                "label-sm": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                                                "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                                                "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                                                "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+                                        }
+                                },
+                        },
+                }
+        </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col">
+        <header
+                class="bg-surface text-primary font-headline-lg text-headline-lg docked full-width top-0 border-b border-outline-variant flex justify-between items-center w-full px-margin h-16 z-50">
+                <div class="font-headline-lg text-headline-lg tracking-tighter font-bold text-on-surface">
+                        SPASI TECHNICAL TEST
+                </div>
+                <div class="flex items-center gap-gutter">
+                        <span class="material-symbols-outlined text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors"
+                                data-icon="help_outline">help_outline</span>
+                </div>
+        </header>
+        <main class="flex-grow flex items-center justify-center px-margin py-gutter bg-primary-container">
+                <div
+                        class="w-full max-w-[440px] bg-surface-container border border-outline-variant p-margin shadow-2xl relative">
+                        <div class="absolute -top-1 -left-1 w-8 h-8 border-t-2 border-l-2 border-tertiary"></div>
+                        <div class="mb-gutter">
+                                <h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Initialize Session
+                                </h1>
+                                <p
+                                        class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">
+                                        Authorized Personnel Only</p>
+                        </div>
+                        <form class="space-y-gutter">
+                                <div class="space-y-unit">
+                                        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase"
+                                                for="username">Username</label>
+                                        <div class="relative group">
+                                                <div
+                                                        class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                        <span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-tertiary text-[20px]"
+                                                                data-icon="alternate_email">alternate_email</span>
+                                                </div>
+                                                <input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-tertiary focus:ring-0 text-on-surface font-label-sm text-label-sm py-4 pl-10 transition-all outline-none"
+                                                        id="username" placeholder="ROOT_ADMIN" type="text" />
+                                        </div>
+                                </div>
+                                <div class="space-y-unit">
+                                        <label class="font-label-sm text-label-sm text-on-surface-variant uppercase"
+                                                for="password">Credential Key</label>
+                                        <div class="relative group">
+                                                <div
+                                                        class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                        <span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-tertiary text-[20px]"
+                                                                data-icon="lock">lock</span>
+                                                </div>
+                                                <input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-tertiary focus:ring-0 text-on-surface font-label-sm text-label-sm py-4 pl-10 transition-all outline-none"
+                                                        id="password" placeholder="••••••••" type="password" />
+                                        </div>
+                                </div>
+                                <div class="pt-2">
+                                        <button class="w-full bg-on-surface text-surface py-4 font-label-sm text-label-sm font-bold uppercase tracking-widest hover:bg-tertiary hover:text-on-tertiary transition-all duration-200 active:opacity-80 active:scale-[0.98]"
+                                                type="submit">
+                                                LOGIN
+                                        </button>
+                                </div>
+                        </form>
+                        <div class="mt-gutter flex flex-col gap-2 pt-gutter border-t border-outline-variant">
+                                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors inline-flex items-center gap-2"
+                                        href="#">
+                                        <span class="material-symbols-outlined text-[16px]" data-icon="key">key</span>
+                                        Register!
+                                </a>
+                                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors inline-flex items-center gap-2"
+                                        href="#">
+                                        <span class="material-symbols-outlined text-[16px]"
+                                                data-icon="support_agent">support_agent</span>
+                                        Contact Support
+                                </a>
+                        </div>
+                </div>
+        </main>
+        <footer
+                class="w-full py-gutter px-margin flex flex-col md:flex-row justify-between items-center mt-auto bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm border-t border-outline-variant">
+                <div class="font-label-sm text-label-sm uppercase tracking-widest mb-4 md:mb-0">
+                        © 2026 SPASI TECHNICAL TEST. ALL RIGHTS RESERVED.
+                </div>
+                <div class="flex flex-wrap justify-center gap-gutter">
+                        <a class="text-on-secondary-fixed-variant hover:text-tertiary transition-colors"
+                                href="#">Privacy Policy</a>
+                        <a class="text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Terms
+                                of Service</a>
+                        <a class="text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">API
+                                Documentation</a>
+                        <a class="text-on-secondary-fixed-variant hover:text-tertiary transition-colors"
+                                href="#">Status</a>
+                </div>
+        </footer>
+</body>
+
+</html>
