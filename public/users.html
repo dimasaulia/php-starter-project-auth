@@ -105,8 +105,8 @@
         <div class="flex items-center gap-gutter">
             <span class="font-headline-lg text-headline-lg tracking-tighter font-bold text-on-surface">SPASI TECHNICAL TEST</span>
             <nav class="hidden md:flex gap-gutter items-center h-full pt-1 ml-4">
-                <a class="font-label-sm text-label-sm text-tertiary border-b-2 border-tertiary h-full flex items-center px-2" href="#">User</a>
-                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors h-full flex items-center px-2" href="#">Compute</a>
+                <a class="font-label-sm text-label-sm text-tertiary border-b-2 border-tertiary h-full flex items-center px-2" href="users.html">User</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors h-full flex items-center px-2" href="compute.html">Compute</a>
             </nav>
         </div>
         <div class="flex items-center gap-6">
@@ -238,6 +238,7 @@
         } else {
             const user = JSON.parse(userStr);
             if (user.role === 'User') {
+                document.getElementById('menu-user').style.display = 'none';
                 window.location.href = '/compute.html';
             }
         }

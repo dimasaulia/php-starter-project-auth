@@ -78,13 +78,25 @@ Jalankan skrip Phinx untuk otomatis menciptakan *skema/tabel* ke dalam database:
 ```
 *(Cek status migrasi dengan `./vendor/bin/phinx status`)*
 
-### 4. Menyalakan Server
+### 4. Buat Default Role
+Jalankan skrip Untuk membuat default role.
+```bash
+vendor/bin/phinx seed:run -s RoleSeeder
+```
+
+### 5. Buat Super Admin
+Jalankan skrip untuk membuat super admin. Super Admin Di perlukan untuk login awal ke dalam website.
+```bash
+./bin/create_super_admin.php
+```
+
+### 6. Menyalakan Server
 Gunakan *built-in web server* PHP untuk menjalankan API ini di port 8080:
 ```bash
 php -S localhost:8080 -t public
 ```
 
-### 5. Tes Cepat API
+### 7. Tes Cepat API
 Buka terminal baru, dan jalankan perintah cURL ini untuk mencoba rute **Registrasi**:
 ```bash
 curl -X POST http://localhost:8080/auth/register \

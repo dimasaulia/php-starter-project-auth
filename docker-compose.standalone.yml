@@ -1,0 +1,32 @@
+services:
+  app:
+    image: auth-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST={}
+      - DB_PORT=5432
+      - DB_DATABASE={}
+      - DB_USERNAME=postgres
+      - DB_PASSWORD={}
+      - JWT_SECRET=super_secret_key_change_me_in_production
+      - JWT_EXPIRES_IN=3600
+    networks:
+      - auth_network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80" # Diubah ke port 8000 agar tidak bentrok dengan Nginx lokal di port 80
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - auth_network
+    depends_on:
+      - app
+
+networks:
+  auth_network:
+    driver: bridge # Menggunakan bridge standar, bukan overlay

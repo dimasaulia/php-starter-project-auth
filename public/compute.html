@@ -200,7 +200,7 @@
 </div>
 </div>
 <div class="p-4 border-t border-outline-variant bg-surface-container-lowest text-center">
-<p id="performance-text" class="font-label-sm text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Compute Performance: 0.000ms | Data Node: SG-East-01</p>
+<p id="performance-text" class="font-label-sm text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Compute Performance: 0.000ms | Data Node: Local Compute</p>
 </div>
 </div>
 </section>
@@ -270,7 +270,7 @@
         }
         
         const t1 = performance.now();
-        performanceText.textContent = `Compute Performance: ${(t1 - t0).toFixed(3)}ms | Data Node: SG-East-01`;
+        performanceText.textContent = `Compute Performance: ${(t1 - t0).toFixed(3)}ms | Data Node: Local Compute`;
     }
 
     form.addEventListener('submit', (e) => {
